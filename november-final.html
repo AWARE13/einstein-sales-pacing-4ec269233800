@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>November 2026 Sales Pacing — Final</title>
+<style>
+  html, body { margin:0; padding:0; background:#f9f9f7; }
+  @media (prefers-color-scheme: dark){ html, body { background:#0d0d0d; } }
+</style>
+</head>
+<body>
+<style>
+  .pacing-root{
+    --page:#f9f9f7; --surface:#fcfcfb; --surface-raised:#ffffff;
+    --ink:#0b0b0b; --ink-2:#52514e; --ink-3:#898781;
+    --grid:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
+    --accent:#E8630A; --accent-ink:#ffffff; --navy:#16213E;
+    --good:#0ca30c; --good-deep:#086b08;
+    --warn:#c98200; --crit:#d03b3b;
+    --good-bg:rgba(12,163,12,0.10); --good-deep-bg:rgba(8,107,8,0.13);
+    --warn-bg:rgba(201,130,0,0.12); --crit-bg:rgba(208,59,59,0.10);
+    color-scheme: light;
+    font-family: 'Roboto', -apple-system, 'Segoe UI', Arial, sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    padding: 28px clamp(16px,4vw,48px) 64px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  @media (prefers-color-scheme: dark){
+    .pacing-root{
+      --page:#0d0d0d; --surface:#1a1a19; --surface-raised:#221f1c;
+      --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#898781;
+      --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
+      --accent:#FF7A3D; --accent-ink:#1a1004; --navy:#8A9BD6;
+      --good:#26c281; --good-deep:#5EE6A6;
+      --warn:#f5b942; --crit:#f0716d;
+      --good-bg:rgba(38,194,129,0.14); --good-deep-bg:rgba(94,230,166,0.16);
+      --warn-bg:rgba(245,185,66,0.14); --crit-bg:rgba(240,113,109,0.14);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] .pacing-root{
+    --page:#0d0d0d; --surface:#1a1a19; --surface-raised:#221f1c;
+    --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#898781;
+    --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
+    --accent:#FF7A3D; --accent-ink:#1a1004; --navy:#8A9BD6;
+    --good:#26c281; --good-deep:#5EE6A6;
+    --warn:#f5b942; --crit:#f0716d;
+    --good-bg:rgba(38,194,129,0.14); --good-deep-bg:rgba(94,230,166,0.16);
+    --warn-bg:rgba(245,185,66,0.14); --crit-bg:rgba(240,113,109,0.14);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] .pacing-root{
+    --page:#f9f9f7; --surface:#fcfcfb; --surface-raised:#ffffff;
+    --ink:#0b0b0b; --ink-2:#52514e; --ink-3:#898781;
+    --grid:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
+    --accent:#E8630A; --accent-ink:#ffffff; --navy:#16213E;
+    --good:#0ca30c; --good-deep:#086b08;
+    --warn:#c98200; --crit:#d03b3b;
+    --good-bg:rgba(12,163,12,0.10); --good-deep-bg:rgba(8,107,8,0.13);
+    --warn-bg:rgba(201,130,0,0.12); --crit-bg:rgba(208,59,59,0.10);
+    color-scheme: light;
+  }
+
+  .pacing-root *{ box-sizing: border-box; }
+  .pacing-root h1, .pacing-root h2, .pacing-root h3 { text-wrap: balance; margin: 0; }
+  .pacing-root ::selection{ background: var(--accent); color: var(--accent-ink); }
+
+  /* ---------- header ---------- */
+  .p-eyebrow{
+    display:flex; align-items:center; gap:8px;
+    font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color: var(--accent); margin-bottom:10px;
+  }
+  .p-eyebrow::before{
+    content:""; width:8px; height:8px; border-radius:50%; background:var(--accent);
+  }
+  h1.p-title{ font-size: clamp(24px,3.4vw,34px); font-weight:900; letter-spacing:-0.01em; }
+  .p-sub{ margin-top:8px; color:var(--ink-2); font-size:15px; line-height:1.5; max-width:70ch; }
+  .p-sub b{ color:var(--ink); font-variant-numeric: tabular-nums; }
+
+  .p-callout{
+    margin-top:20px; padding:14px 18px; border-radius:10px;
+    background: var(--surface-raised); border:1px solid var(--border);
+    font-size:13.5px; line-height:1.6; color:var(--ink-2);
+  }
+  .p-callout b{ color:var(--ink); }
+  .p-legend-row{
+    display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .p-callout .p-legend-row{ margin-top:10px; }
+  .p-legend-box{
+    margin-top:14px; padding:12px 18px; border-radius:10px;
+    background: var(--surface-raised); border:1px solid var(--border);
+  }
+  .p-legend-chip{ display:flex; align-items:center; gap:7px; font-size:13px; color:var(--ink); }
+  .p-swatch{ width:12px; height:12px; border-radius:3px; flex:none; }
+
+  .p-warn-callout{
+    margin-top:14px; padding:14px 18px; border-radius:10px;
+    background: var(--warn-bg); border:1px solid var(--warn);
+    font-size:13.5px; line-height:1.6; color:var(--ink);
+  }
+  .p-warn-callout .p-wc-head{ font-weight:800; color:var(--warn); font-size:12px; letter-spacing:.05em; text-transform:uppercase; }
+  .p-nt-list{ margin:8px 0 0; padding-left:20px; }
+  .p-nt-list li{ margin:2px 0; font-variant-numeric: tabular-nums; }
+
+  /* ---------- summary tiles ---------- */
+  .p-tiles{
+    display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap:10px; margin-top:26px;
+  }
+  .p-tile{
+    background:var(--surface-raised); border:1px solid var(--border); border-radius:12px;
+    padding:14px 16px;
+  }
+  .p-tile.is-contest{ border-color:var(--accent); }
+  .p-tile .p-tile-label{ font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); }
+  .p-tile.is-contest .p-tile-label{ color:var(--accent); }
+  .p-tile .p-tile-value{ font-size:24px; font-weight:800; margin-top:4px; font-variant-numeric: tabular-nums; }
+  .p-tile .p-tile-sub{ font-size:12px; color:var(--ink-2); margin-top:2px; font-variant-numeric: tabular-nums; }
+
+  .p-status-tiles{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .p-status-tile{
+    flex:1 1 130px; border-radius:12px; padding:12px 14px; cursor:pointer;
+    border:1.5px solid transparent; background:var(--surface-raised);
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  .p-status-tile:hover{ transform: translateY(-1px); }
+  .p-status-tile.is-active{ border-color: currentColor; }
+  .p-status-tile .p-st-count{ font-size:22px; font-weight:900; font-variant-numeric: tabular-nums; }
+  .p-status-tile .p-st-label{ font-size:12px; font-weight:700; margin-top:2px; }
+  .p-status-tile.tier-superGreen{ background:var(--good-deep-bg); color:var(--good-deep); }
+  .p-status-tile.tier-green{ background:var(--good-bg); color:var(--good); }
+  .p-status-tile.tier-yellow{ background:var(--warn-bg); color:var(--warn); }
+  .p-status-tile.tier-red{ background:var(--crit-bg); color:var(--crit); }
+
+  /* ---------- controls ---------- */
+  .p-controls{
+    display:flex; gap:10px; align-items:center; margin-top:24px; flex-wrap:wrap;
+  }
+  .p-viewtoggle{ display:flex; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+  .p-viewtoggle button{
+    font-family:inherit; font-size:13px; font-weight:600; padding:9px 14px; border:none;
+    background:var(--surface-raised); color:var(--ink-2); cursor:pointer;
+  }
+  .p-viewtoggle button.is-on{ background:var(--accent); color:var(--accent-ink); }
+
+  .p-regiontoggle{ display:flex; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+  .p-regiontoggle button{
+    font-family:inherit; font-size:13px; font-weight:600; padding:9px 14px; border:none;
+    background:var(--surface-raised); color:var(--ink-2); cursor:pointer;
+  }
+  .p-regiontoggle button.is-on{ background:var(--navy); color:#ffffff; }
+
+  .p-contestbtn{
+    font-family:inherit; font-size:13px; font-weight:700; padding:9px 14px; cursor:pointer;
+    border:1px solid var(--accent); border-radius:8px;
+    background:var(--surface-raised); color:var(--accent);
+  }
+  .p-contestbtn.is-on{ background:var(--accent); color:var(--accent-ink); }
+
+  .p-region-summary{
+    display:none; margin-top:14px; padding:10px 16px; border-radius:10px;
+    background: var(--surface-raised); border:1px solid var(--border);
+    font-size:13px; color:var(--ink-2);
+  }
+  .p-region-summary.is-visible{ display:block; }
+  .p-region-summary b{ color:var(--ink); font-variant-numeric: tabular-nums; }
+
+  /* ---------- bar chart ---------- */
+  .p-chart{ margin-top:18px; }
+  .p-row{
+    display:grid; grid-template-columns: 168px 1fr 74px 44px; align-items:center;
+    gap:12px; padding:6px 0; border-bottom:1px solid var(--grid);
+    position:relative;
+  }
+  .p-row:last-child{ border-bottom:none; }
+  .p-row .p-name{
+    font-size:13.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .p-track{
+    position:relative; height:22px; background:var(--grid); border-radius:5px; overflow:visible;
+  }
+  .p-target-line{
+    position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink);
+    opacity:.55; left:calc(100% / 1.5);
+  }
+  .p-bar{
+    position:absolute; top:0; bottom:0; left:0; border-radius:5px;
+    min-width:3px;
+  }
+  .p-bar.tier-superGreen{ background:var(--good-deep); }
+  .p-bar.tier-green{ background:var(--good); }
+  .p-bar.tier-yellow{ background:var(--warn); }
+  .p-bar.tier-red{ background:var(--crit); }
+  .p-pct{
+    font-size:13px; font-weight:700; text-align:right; font-variant-numeric: tabular-nums;
+  }
+  .p-row[data-tier="superGreen"] .p-pct{ color:var(--good-deep); }
+  .p-row[data-tier="green"] .p-pct{ color:var(--good); }
+  .p-row[data-tier="yellow"] .p-pct{ color:var(--warn); }
+  .p-row[data-tier="red"] .p-pct{ color:var(--crit); }
+  .p-flag{ font-size:15px; text-align:center; line-height:1; }
+  .p-row[data-tier="noGoal"] .p-pct{ color:var(--ink-2); font-size:12px; }
+  .p-row[data-tier="noGoal"] .p-track{ background:transparent; border:1px dashed var(--baseline); }
+  .p-nogoal-head{ margin-top:18px; padding:8px 0 4px; font-size:11.5px; font-weight:700; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-3); border-bottom:1px solid var(--grid); }
+  .p-chip.tier-noGoal{ background:var(--grid); color:var(--ink-2); }
+
+  .p-tip{
+    position:absolute; z-index:5; bottom:calc(100% + 8px); left:0;
+    background:var(--ink); color:var(--page); border-radius:8px; padding:10px 12px;
+    font-size:12.5px; line-height:1.55; width:max-content; max-width:300px;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    opacity:0; pointer-events:none; transform:translateY(4px);
+    transition:opacity .12s ease, transform .12s ease;
+  }
+  .p-row:hover .p-tip, .p-row:focus-within .p-tip{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  .p-tip b{ font-variant-numeric: tabular-nums; }
+  .p-tip .p-tip-tier{ display:inline-block; margin-top:4px; font-weight:700; }
+
+  .p-chart-axis{
+    display:grid; grid-template-columns: 168px 1fr 74px 44px; gap:12px; margin-top:6px;
+    font-size:11px; color:var(--ink-3);
+  }
+  .p-chart-axis .p-axis-track{ position:relative; height:14px; }
+  .p-chart-axis .p-axis-tick{ position:absolute; top:0; transform:translateX(-50%); }
+
+  .p-hidden{ display:none !important; }
+
+  /* ---------- table view ---------- */
+  .p-table-wrap{ margin-top:18px; overflow-x:auto; border:1px solid var(--border); border-radius:10px; }
+  table.p-table{ width:100%; border-collapse:collapse; font-size:13px; min-width:900px; }
+  table.p-table th{
+    text-align:left; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--ink-3); padding:10px 14px; border-bottom:1px solid var(--grid); background:var(--surface);
+    position:sticky; top:0;
+  }
+  table.p-table td{
+    padding:9px 14px; border-bottom:1px solid var(--grid); font-variant-numeric: tabular-nums;
+    background:var(--surface-raised);
+  }
+  table.p-table td.p-td-name{ font-variant-numeric: normal; font-weight:600; }
+  table.p-table tr:last-child td{ border-bottom:none; }
+  .p-chip{
+    display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700;
+    padding:2px 8px; border-radius:999px;
+  }
+  .p-chip.tier-superGreen{ background:var(--good-deep-bg); color:var(--good-deep); }
+  .p-chip.tier-green{ background:var(--good-bg); color:var(--good); }
+  .p-chip.tier-yellow{ background:var(--warn-bg); color:var(--warn); }
+  .p-chip.tier-red{ background:var(--crit-bg); color:var(--crit); }
+  .p-conv-low{ color:var(--crit); }
+  .p-conv-ok{ color:var(--good); font-weight:700; }
+
+  /* ---------- footer ---------- */
+  .p-foot{ margin-top:28px; font-size:12px; color:var(--ink-3); line-height:1.6; }
+  .p-foot a{ color: inherit; }
+
+  @media (max-width: 620px){
+    .p-row{ grid-template-columns: 100px 1fr 50px 30px; }
+    .p-chart-axis{ grid-template-columns: 100px 1fr 50px 30px; }
+  }
+</style>
+
+<div class="pacing-root">
+
+  <div class="p-eyebrow">Sales Dashboard · EMMA V4</div>
+  <h1 class="p-title">Individual Sales Pacing — November 2026 — FINAL</h1>
+  <p class="p-sub">
+    Period <b>Nov 1 – Nov 30, 2026</b> (November goals) · <b>MONTH CLOSED</b> · 33 reps ranked, plus 2 with sales but no goal.
+    <br><b>Final standings, pulled Dec 3, 2026 after the month closed.</b> Colors report the finishing standing
+    by % of goal, not a forward projection. This stamped pull is the number to score from.
+  </p>
+
+  <div class="p-callout">
+    <b>How the color is decided — final result.</b> The month has closed, so there is no pace left to project, and
+    color is the finishing standing: <b>Super Green = goal hit, Green = 90–99% of goal, Yellow = 50–89%,
+    Red = under 50%</b>. Bar length is % of the November goal booked. Same method as the August, Aug–Sept
+    and Q3 close-outs.
+    <br><br>
+    <b>November summary.</b> <b>Amanda's team finished November at 103.1%</b> ($1,758,865 of $1,705,482). The company
+    finished at <b>99.4%</b> ($1,971,762 of $1,983,119, $11,357 short). <b>15 of 33 ranked reps hit goal</b>, five of
+    them in the final week. Rance Pope and Cameron Klepac have no November goal, but their $23,425 counts in the
+    totals: with it, the ranked reps finished at 98.9% of their combined goal. By region: CTX 132.2%, DFWT 96.6%,
+    CET 89.0%.
+    <br><br>
+    <b>⭐ Goal + Conversion column</b> — November goal hit <i>and</i> 26%+ conversion (EMMA's
+    <b>Conversion Rate ($ SQL)</b>). Coaching indicator only; there is no contest this month.
+  </div>
+
+  <div class="p-legend-box">
+    <div class="p-legend-row">
+      <span class="p-legend-chip"><span class="p-swatch" style="background:var(--good-deep)"></span>Super Green — November goal hit</span>
+      <span class="p-legend-chip"><span class="p-swatch" style="background:var(--good)"></span>Green — just short, 90–99% of goal</span>
+      <span class="p-legend-chip"><span class="p-swatch" style="background:var(--warn)"></span>Yellow — 50–89% of goal</span>
+      <span class="p-legend-chip"><span class="p-swatch" style="background:var(--crit)"></span>Red — under 50% of goal</span>
+    </div>
+  </div>
+
+  <div class="p-tiles">
+    <div class="p-tile">
+      <div class="p-tile-label">Company Booked</div>
+      <div class="p-tile-value">$1.97M</div>
+      <div class="p-tile-sub">of $1.98M Nov goal · <b>99.4%</b> · month closed</div>
+    </div>
+    <div class="p-tile">
+      <div class="p-tile-label">Your Team Booked</div>
+      <div class="p-tile-value">$1.76M</div>
+      <div class="p-tile-sub">of $1.71M Nov goal · <b>103.1%</b> · month closed</div>
+    </div>
+    <div class="p-tile">
+      <div class="p-tile-label">Cancellation Rate</div>
+      <div class="p-tile-value">7.6%</div>
+      <div class="p-tile-sub">company, booking-date basis</div>
+    </div>
+    <div class="p-tile">
+      <div class="p-tile-label">Reps Short of Goal</div>
+      <div class="p-tile-value" id="p-behind-count">–</div>
+      <div class="p-tile-sub">green + yellow + red, of 33 ranked</div>
+    </div>
+    <div class="p-tile is-contest">
+      <div class="p-tile-label">⭐ Goal + Conversion</div>
+      <div class="p-tile-value" id="p-contest-count">–</div>
+      <div class="p-tile-sub">goal hit + 26% conv.</div>
+    </div>
+  </div>
+
+  <div class="p-status-tiles" id="p-status-tiles"></div>
+
+  <div class="p-controls">
+    <div class="p-regiontoggle" id="p-region-toggle">
+      <button data-region="all" class="is-on">All Regions</button>
+      <button data-region="CTX">CTX</button>
+      <button data-region="DFWT">DFWT</button>
+      <button data-region="CET">CET</button>
+    </div>
+    <button class="p-contestbtn" id="p-contest-btn">⭐ Goal + 26% conversion only</button>
+    <div class="p-viewtoggle">
+      <button id="p-view-chart" class="is-on">Chart</button>
+      <button id="p-view-table">Table</button>
+    </div>
+  </div>
+
+  <div class="p-region-summary" id="p-region-summary"></div>
+
+  <div class="p-chart-axis">
+    <div></div>
+    <div class="p-axis-track">
+      <span class="p-axis-tick" style="left:0%">0%</span>
+      <span class="p-axis-tick" style="left:33.3%">50%</span>
+      <span class="p-axis-tick" style="left:66.6%">100%</span>
+      <span class="p-axis-tick" style="left:100%">150%</span>
+    </div>
+    <div></div>
+    <div></div>
+  </div>
+  <div class="p-chart" id="p-chart"></div>
+
+  <div class="p-table-wrap p-hidden" id="p-table-wrap">
+    <table class="p-table">
+      <thead>
+        <tr>
+          <th>Sales Rep</th><th>Booked</th><th>Goal</th><th>% Goal</th>
+          <th>Gap to goal</th><th>Avg pace / wk (Nov 1 – Nov 30)</th>
+          <th>Conv. ($ SQL)</th><th>Status</th><th>⭐ Goal + Conv.</th>
+        </tr>
+      </thead>
+      <tbody id="p-table-body"></tbody>
+    </table>
+  </div>
+
+  <div class="p-foot">
+    <b>Excluded from ranking</b> — no real individual quota: EMMA System (auto-assigned leads,
+    $212,897 booked of a $277,637 November target) and Therese Ablang ($2,403 booked, no goal). Brian
+    Herzig, Amanda Ware, Donna Carrillo, Nhel Banayad, Ralph Bustillo and Joseph Mcreynolds do not appear in
+    the November table.
+    <br><b>No goal, counted in totals:</b> Rance Pope ($15,825) and Cameron Klepac ($7,600) have no November
+    goal. They are listed under the ranking with no % or color, and their sales count toward CTX and the
+    overall totals.
+    <br><b>Region coverage:</b> every rep is mapped. CTX 13 ranked plus 2 with no goal, CET 11, DFWT 9.
+    <br><b>🎉 Final result:</b> company 99.4%, team 103.1%. 15 reps hit goal, none in the 90–99% band,
+    14 at 50–89% and 4 under half (Khevan Dueck, Steven Anderson, Alexander Tran, Shane Heaberlin). CTX 132.2%
+    with Rance and Cameron's sales (126.1% without), DFWT 96.6%, CET 89.0%. ⭐ goal hit plus 26% conversion:
+    10 of 33. Hit goal but under 26%: Lukas Konrad, Jack Davis, Erik Orama, Joel Villatoro and Frank Williams.
+    <br><b>Final-week movement</b> (Nov 25 pull to this one): the ranked reps added about $273,000. Biggest gains:
+    Jeline 2Lavarias +$61,923, Jules Nicolas +$41,384, Arden 2Asilo +$22,717, Nicole Tolete +$22,138, Jevic
+    3Lazanas +$20,962 and Calvin Hughes +$15,919. New to goal: Jeline 2Lavarias, Jevic 3Lazanas, Lukas Konrad,
+    Landon Vaughan and Chris Anderson. One goal change: Nicholas Dagel's November goal now reads $17,500 in EMMA
+    (was $10,500); he still cleared it at 138%. The only drop was Hector Zavala, down $33.
+    <br><b>Methodology note — colors are final-result, not projection.</b> Tiers are the finishing standing
+    by % of goal, "Gap to goal" is booked minus goal, and ⭐ requires the goal actually hit plus 26% conversion.
+    <br><b>Companion reports:</b> the live view is at the <a href="./" style="color:var(--accent)">main link</a>;
+    earlier close-outs are <a href="./q3-final.html" style="color:var(--accent)">q3-final.html</a>,
+    <a href="./aug-sept-final.html" style="color:var(--accent)">aug-sept-final.html</a> and
+    <a href="./august-final.html" style="color:var(--accent)">august-final.html</a>.
+    <br>Pulled from EMMA's Sales Report, Nov 1 – Nov 30, 2026 range, on <b>Dec 3, 2026, ~10:30 AM CT</b>, after the month closed.
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // [name, booked, novemberGoal, gapToGoal (booked - goal; positive = over goal), region, conversionPctSQLDollars]
+  var reps = [
+    ["Sergio Buenrostro", 38702.00, 10500.00, 28202.00, "CTX", 70.06],
+    ["Joel Villatoro", 42439.00, 17500.00, 24939.00, "CTX", 20.12],
+    ["Calvin Hughes", 192219.00, 87500.00, 104719.00, "CTX", 47.31],
+    ["Chris Beattie", 21436.00, 10500.00, 10936.00, "DFWT", 26.84],
+    ["Arden 2Asilo", 164248.30, 105000.00, 59248.30, "CET", 46.83],
+    ["Erik Orama", 26206.00, 17500.00, 8706.00, "DFWT", 18.01],
+    ["Jeline 2Lavarias", 152982.64, 105000.00, 47982.64, "CET", 35.10],
+    ["Chris Anderson", 15028.00, 10500.00, 4528.00, "CTX", 31.99],
+    ["Jack Davis", 14530.00, 10500.00, 4030.00, "DFWT", 21.90],
+    ["Nicholas Dagel", 24210.50, 17500.00, 6710.50, "CTX", 30.72],
+    ["Frank Williams", 12487.00, 10500.00, 1987.00, "CTX", 12.32],
+    ["Landon Vaughan", 20745.00, 17500.00, 3245.00, "DFWT", 33.14],
+    ["Jevic 3Lazanas", 125107.00, 113750.00, 11357.00, "CET", 31.89],
+    ["Lukas Konrad", 18645.00, 17500.00, 1145.00, "CTX", 21.59],
+    ["Daniel Behseresht", 10546.00, 10500.00, 46.00, "CTX", 87.53],
+    ["Zachary Krodel", 15188.00, 17500.00, -2312.00, "DFWT", 59.02],
+    ["Nicole Tolete", 89988.50, 105000.00, -15011.50, "CET", 27.49],
+    ["Brianne Newbro", 59168.00, 70000.00, -10832.00, "CET", 38.66],
+    ["Hector Zavala", 14635.00, 17500.00, -2865.00, "CTX", 31.09],
+    ["Jespah Lara", 72901.75, 87500.00, -14598.25, "CTX", 34.01],
+    ["Amy Arbasa", 83542.50, 105000.00, -21457.50, "CET", 35.93],
+    ["Jules Nicolas", 134113.00, 175000.00, -40887.00, "CET", 46.67],
+    ["Zhang Pammit", 87695.50, 122500.00, -34804.50, "CET", 31.58],
+    ["Grant Hardison", 7306.00, 10500.00, -3194.00, "DFWT", 13.53],
+    ["Chauntelle Shivers", 46372.00, 70000.00, -23628.00, "CET", 34.78],
+    ["Danah 2Celestial", 80037.00, 122500.00, -42463.00, "CET", 30.75],
+    ["Garrison Cobe", 11359.00, 17500.00, -6141.00, "CTX", 29.56],
+    ["Joanna Ballon", 105931.00, 175000.00, -69069.00, "CET", 30.33],
+    ["Dustin Street", 5927.00, 10500.00, -4573.00, "CTX", 29.77],
+    ["Khevan Dueck", 4815.00, 10500.00, -5685.00, "DFWT", 66.05],
+    ["Alexander Tran", 26399.00, 70000.00, -43601.00, "CTX", 30.90],
+    ["Steven Anderson", 3814.00, 10500.00, -6686.00, "DFWT", 18.44],
+    ["Shane Heaberlin", 4314.00, 17500.00, -13186.00, "DFWT", 13.11]
+  ];
+  // [name, booked, region, conversionPctSQLDollars or null] — sales but no goal this period; counted in totals, not ranked
+  var noGoal = [
+    ["Rance Pope", 15824.50, "CTX", 24.48],
+    ["Cameron Klepac", 7600.00, "CTX", 50.95]
+  ];
+
+  var WEEKS_ELAPSED = 30 / 7; // Nov 1 -> Nov 30 = full 30-day month
+  var TOTAL_RANKED = reps.length;
+  var CONV_GATE = 26; // coaching indicator: 26% weighted conversion (raised from 20% on Nov 12)
+  var tierRank = { red:0, yellow:1, green:2, superGreen:3 };
+  // FINAL-RESULT tiers. The month has closed, so there is no pace input left and none is
+  // invented. Color reports the finishing standing by % of goal. Same method as the Q3 close-out.
+  var tierLabel = {
+    red:"Red — under 50% of goal",
+    yellow:"Yellow — 50–89% of goal",
+    green:"Green — just short, 90–99% of goal",
+    superGreen:"Super Green — November goal hit"
+  };
+
+  var data = reps.map(function(r){
+    var name = r[0], booked = r[1], target = r[2], gapToGoal = r[3], region = r[4] || "", conv = r[5];
+    var pctTarget = target > 0 ? (booked / target * 100) : NaN;
+    var avgPace = booked / WEEKS_ELAPSED;
+    var hitGoal = (booked >= target);
+    var tier;
+    if (hitGoal) tier = "superGreen";
+    else if (pctTarget >= 90) tier = "green";
+    else if (pctTarget >= 50) tier = "yellow";
+    else tier = "red";
+    var convOk = (conv !== null && conv >= CONV_GATE);
+    return {
+      name: name, booked: booked, target: target, gapToGoal: gapToGoal,
+      avgPace: avgPace, pctTarget: pctTarget, tier: tier, region: region,
+      conv: conv, hitGoal: hitGoal, onGoalPace: hitGoal, convOk: convOk,
+      eligible: hitGoal && convOk
+    };
+  });
+
+  // sort: superGreen -> green -> yellow -> red ; within tier, best (highest %) first
+  data.sort(function(a,b){
+    if (tierRank[a.tier] !== tierRank[b.tier]) return tierRank[b.tier] - tierRank[a.tier];
+    return b.pctTarget - a.pctTarget;
+  });
+
+  function money(n){
+    var sign = n < 0 ? "-" : "";
+    n = Math.abs(n);
+    return sign + "$" + n.toLocaleString("en-US", {maximumFractionDigits:0});
+  }
+  function convText(d){
+    return d.conv === null ? "—" : d.conv.toFixed(1) + "%";
+  }
+  function contestNote(d){
+    if (d.eligible) return "Goal hit and conversion clears 26%";
+    if (d.hitGoal && !d.convOk) return d.conv === null
+      ? "Goal hit — no conversion figure in EMMA, so the gate can't be cleared"
+      : "Goal hit — but conversion under 26%";
+    if (!d.hitGoal && d.convOk) return "Conversion clears 26% — but finished short of goal";
+    return "Finished short of goal, and conversion under 26%";
+  }
+
+  var counts = { red:0, yellow:0, green:0, superGreen:0 };
+  data.forEach(function(d){ counts[d.tier]++; });
+  document.getElementById("p-behind-count").textContent = (TOTAL_RANKED - counts.superGreen) + " of " + TOTAL_RANKED;
+  var eligibleCount = data.filter(function(d){ return d.eligible; }).length;
+  document.getElementById("p-contest-count").textContent = eligibleCount + " of " + TOTAL_RANKED;
+
+  var tileMeta = [
+    { key:"superGreen", label:"Super Green" },
+    { key:"green", label:"Green" },
+    { key:"yellow", label:"Yellow" },
+    { key:"red", label:"Red" }
+  ];
+  var tilesEl = document.getElementById("p-status-tiles");
+  tileMeta.forEach(function(t){
+    var el = document.createElement("div");
+    el.className = "p-status-tile tier-" + t.key + " is-active";
+    el.dataset.tier = t.key;
+    el.innerHTML = '<div class="p-st-count">' + counts[t.key] + '</div><div class="p-st-label">' + t.label + '</div>';
+    el.addEventListener("click", function(){
+      el.classList.toggle("is-active");
+      applyFilters();
+    });
+    tilesEl.appendChild(el);
+  });
+
+  var chartEl = document.getElementById("p-chart");
+  var tableBodyEl = document.getElementById("p-table-body");
+
+  data.forEach(function(d){
+    var barWidth = Math.min(d.pctTarget / 150 * 100, 100);
+
+    var row = document.createElement("div");
+    row.className = "p-row";
+    row.dataset.tier = d.tier;
+    row.dataset.region = d.region;
+    row.dataset.eligible = d.eligible ? "1" : "0";
+    row.tabIndex = 0;
+
+    var tipHtml = "<b>" + d.name + "</b><br>" +
+      "Booked: <b>" + money(d.booked) + "</b> / November goal: <b>" + money(d.target) + "</b><br>" +
+      "Avg pace across the month: <b>" + money(d.avgPace) + "</b>/wk<br>" +
+      (d.gapToGoal >= 0
+        ? "<b>Over goal by " + money(d.gapToGoal) + "</b>"
+        : "<b>Short of goal by " + money(Math.abs(d.gapToGoal)) + "</b>") + "<br>" +
+      "Conversion ($ SQL): <b>" + convText(d) + "</b><br>" +
+      "⭐ " + contestNote(d) +
+      "<span class='p-tip-tier'>" + tierLabel[d.tier] + "</span>";
+
+    row.innerHTML =
+      '<div class="p-name">' + d.name + '</div>' +
+      '<div class="p-track">' +
+        '<div class="p-target-line"></div>' +
+        '<div class="p-bar tier-' + d.tier + '" style="width:' + barWidth + '%"></div>' +
+        '<div class="p-tip">' + tipHtml + '</div>' +
+      '</div>' +
+      '<div class="p-pct">' + d.pctTarget.toFixed(1) + '%</div>' +
+      '<div class="p-flag">' + (d.eligible ? '⭐' : '') + '</div>';
+
+    chartEl.appendChild(row);
+
+    var tr = document.createElement("tr");
+    tr.dataset.tier = d.tier;
+    tr.dataset.region = d.region;
+    tr.dataset.eligible = d.eligible ? "1" : "0";
+    tr.innerHTML =
+      '<td class="p-td-name">' + d.name + '</td>' +
+      '<td>' + money(d.booked) + '</td>' +
+      '<td>' + money(d.target) + '</td>' +
+      '<td>' + d.pctTarget.toFixed(1) + '%</td>' +
+      '<td>' + (d.gapToGoal >= 0 ? '<span style="color:var(--good-deep)">+' + money(d.gapToGoal) + '</span>' : '<span style="color:var(--crit)">' + money(d.gapToGoal) + '</span>') + '</td>' +
+      '<td>' + money(d.avgPace) + '</td>' +
+      '<td class="' + (d.conv === null ? '' : (d.convOk ? 'p-conv-ok' : 'p-conv-low')) + '">' + convText(d) + '</td>' +
+      '<td><span class="p-chip tier-' + d.tier + '">' + (d.tier === "superGreen" ? "Hit" : d.tier[0].toUpperCase() + d.tier.slice(1)) + '</span></td>' +
+      '<td>' + (d.eligible ? '⭐ Goal + conv.' : '<span style="color:var(--ink-3)">—</span>') + '</td>';
+    tableBodyEl.appendChild(tr);
+  });
+
+  // ---- Reps with sales but no goal this period: shown and counted in totals, never ranked or colored ----
+  if (noGoal.length) {
+    var ngHead = document.createElement("div");
+    ngHead.className = "p-nogoal-head";
+    ngHead.id = "p-nogoal-head";
+    ngHead.textContent = "No goal this month · sales counted in totals, not ranked";
+    chartEl.appendChild(ngHead);
+  }
+  noGoal.forEach(function(r){
+    var d = { name:r[0], booked:r[1], region:r[2] || "", conv:r[3] };
+    var row = document.createElement("div");
+    row.className = "p-row";
+    row.dataset.tier = "noGoal";
+    row.dataset.region = d.region;
+    row.dataset.eligible = "0";
+    row.tabIndex = 0;
+    row.innerHTML =
+      '<div class="p-name">' + d.name + '</div>' +
+      '<div class="p-track"><div class="p-tip"><b>' + d.name + '</b><br>Booked: <b>' + money(d.booked) +
+        '</b><br>No goal this period, so no % or color. Sales count toward the region and team totals.<br>' +
+        'Conversion ($ SQL): <b>' + convText(d) + '</b></div></div>' +
+      '<div class="p-pct">' + money(d.booked) + '</div>' +
+      '<div class="p-flag"></div>';
+    chartEl.appendChild(row);
+    var tr = document.createElement("tr");
+    tr.dataset.tier = "noGoal";
+    tr.dataset.region = d.region;
+    tr.dataset.eligible = "0";
+    tr.innerHTML =
+      '<td class="p-td-name">' + d.name + '</td>' +
+      '<td>' + money(d.booked) + '</td>' +
+      '<td><span style="color:var(--ink-3)">no goal</span></td>' +
+      '<td>—</td><td>—</td><td>—</td>' +
+      '<td>' + convText(d) + '</td>' +
+      '<td><span class="p-chip tier-noGoal">No goal</span></td>' +
+      '<td><span style="color:var(--ink-3)">—</span></td>';
+    tableBodyEl.appendChild(tr);
+  });
+
+  function activeTiers(){
+    return Array.prototype.map.call(tilesEl.querySelectorAll(".p-status-tile.is-active"), function(el){ return el.dataset.tier; });
+  }
+
+  var regionToggleEl = document.getElementById("p-region-toggle");
+  var regionSummaryEl = document.getElementById("p-region-summary");
+  var contestBtn = document.getElementById("p-contest-btn");
+  var currentRegion = "all";
+  var contestOnly = false;
+
+  function updateRegionSummary(){
+    if (currentRegion === "all") {
+      regionSummaryEl.classList.remove("is-visible");
+      return;
+    }
+    var inRegion = data.filter(function(d){ return d.region === currentRegion; });
+    var booked = inRegion.reduce(function(s,d){ return s + d.booked; }, 0);
+    var target = inRegion.reduce(function(s,d){ return s + d.target; }, 0);
+    var ngIn = noGoal.filter(function(r){ return r[2] === currentRegion; });
+    var ngBooked = ngIn.reduce(function(s,r){ return s + r[1]; }, 0);
+    booked += ngBooked;
+    var pct = target > 0 ? (booked / target * 100) : 0;
+    var elig = inRegion.filter(function(d){ return d.eligible; }).length;
+    regionSummaryEl.innerHTML = "<b>" + currentRegion + "</b> — " + inRegion.length + " reps · " +
+      money(booked) + " booked of " + money(target) + " November goal · <b>" + pct.toFixed(1) + "%</b> to region goal · " +
+      (ngIn.length ? "includes " + money(ngBooked) + " from " + ngIn.length + " no-goal rep" + (ngIn.length > 1 ? "s" : "") + " · " : "") + "<b>" + elig + "</b> goal hit + 26% conversion";
+    regionSummaryEl.classList.add("is-visible");
+  }
+
+  function applyFilters(){
+    var active = activeTiers();
+    document.querySelectorAll(".p-row, table.p-table tbody tr").forEach(function(el){
+      var regionMatch = currentRegion === "all" || el.dataset.region === currentRegion;
+      var contestMatch = !contestOnly || el.dataset.eligible === "1";
+      var tierMatch = el.dataset.tier === "noGoal" || active.indexOf(el.dataset.tier) !== -1;
+      var show = tierMatch && regionMatch && contestMatch;
+      el.classList.toggle("p-hidden", !show);
+    });
+    var ngHeadEl = document.getElementById("p-nogoal-head");
+    if (ngHeadEl) {
+      var anyNg = Array.prototype.some.call(chartEl.querySelectorAll('.p-row[data-tier="noGoal"]'), function(el){ return !el.classList.contains("p-hidden"); });
+      ngHeadEl.classList.toggle("p-hidden", !anyNg);
+    }
+    updateRegionSummary();
+  }
+
+  regionToggleEl.querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      regionToggleEl.querySelectorAll("button").forEach(function(b){ b.classList.remove("is-on"); });
+      btn.classList.add("is-on");
+      currentRegion = btn.dataset.region;
+      applyFilters();
+    });
+  });
+
+  contestBtn.addEventListener("click", function(){
+    contestOnly = !contestOnly;
+    contestBtn.classList.toggle("is-on", contestOnly);
+    applyFilters();
+  });
+
+  var chartBtn = document.getElementById("p-view-chart");
+  var tableBtn = document.getElementById("p-view-table");
+  var chartWrap = document.getElementById("p-chart");
+  var axisWrap = document.querySelector(".p-chart-axis");
+  var tableWrap = document.getElementById("p-table-wrap");
+  chartBtn.addEventListener("click", function(){
+    chartBtn.classList.add("is-on"); tableBtn.classList.remove("is-on");
+    chartWrap.classList.remove("p-hidden"); axisWrap.classList.remove("p-hidden");
+    tableWrap.classList.add("p-hidden");
+  });
+  tableBtn.addEventListener("click", function(){
+    tableBtn.classList.add("is-on"); chartBtn.classList.remove("is-on");
+    tableWrap.classList.remove("p-hidden");
+    chartWrap.classList.add("p-hidden"); axisWrap.classList.add("p-hidden");
+  });
+})();
+</script>
+</body>
+</html>
